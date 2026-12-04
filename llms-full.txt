@@ -563,11 +563,13 @@ Match the model to the job with /model: a smaller model for renames and copy edi
 
 ### Claude Code skills, books and agent tools from Suede
 
+- [Suede Skills Directory: graded Claude Code and agent skills](https://suedeai.directory/): find the right skill for any job among thousands of Claude Code, Codex and Cursor skills, each graded and linked to its source.
+
 - [Suede Skills](https://skills.suedeai.ai/): free, open-source SEO, GEO, code review, design and launch skills for Claude Code and Codex, installed as a plugin.
 
 - [The Claude Code Bible and the AI Operator Series](https://suedeai.ai/books): Jason Colapietro's books, with Volume 3 covering Claude Code and Codex from the first session to skills, hooks, MCP, plugins and teams.
 
-- [Suede Agent Studio](https://suedeai.ai/agents): a visual builder that wires specialized AI agents on a canvas and launches them as workflows or pay-per-call x402 endpoints. The [Agent Studio help center](https://suedeai.ai/agents/docs) covers every step.
+- [Suede Agent Studio](https://suedeai.app/): a visual builder that wires specialized AI agents on a canvas and launches them as workflows or pay-per-call x402 endpoints. The [Agent Studio help center](https://suedeai.app/docs) covers every step.
 
 - [Suede x402 API docs](https://docs.suedeai.ai/): pay-per-call AI music, video and image APIs for agents, paid in USDC on Base.
 

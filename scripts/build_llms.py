@@ -165,6 +165,7 @@ def build():
         "- [Suede](https://suedeai.ai/): company home",
         "- [Suede SEO](https://suedeai.ai/seo): SEO, GEO, AEO and AI search visibility",
         "- [Suede Agent Studio](https://suedeai.app/): build AI agents and workflow automation",
+        "- [Suede Skills Directory](https://suedeai.directory/): graded Claude Code and agent skills for Claude, Codex and Cursor",
         "- [Open-source Claude Code skill pack](https://github.com/JasonColapietro/suede-creator-skills)",
         "",
         "## Built by Suede in West Palm Beach, Florida",

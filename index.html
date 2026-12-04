@@ -5,12 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Claude Code Field Notes: AI Coding Agents in Production</title>
-<meta name="description" content="Six lessons from running 20+ live software surfaces with Claude Code and AI coding agents: verification, silent config failures, deploy safety and worktrees.">
+<title>Claude Code in Production: Field Notes on AI Coding Agents</title>
+<meta name="description" content="Claude Code in production: best practices for AI coding agents on live sites. Verification, CLAUDE.md and AGENTS.md, code review, hooks and token budgets.">
 <link rel="canonical" href="https://claude.suedeai.ai/">
 
 <meta property="og:type" content="article">
-<meta property="og:title" content="Claude Code Field Notes: AI Coding Agents in Production">
+<meta property="og:title" content="Claude Code in Production: Field Notes on AI Coding Agents">
 <meta property="og:description" content="Six lessons from operating 20+ live software surfaces with Claude Code. Every figure came off a command that was run.">
 <meta property="og:url" content="https://claude.suedeai.ai/">
 <meta property="og:site_name" content="Claude Code Field Notes">
@@ -20,12 +20,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Claude Code Field Notes: six lessons on running AI coding agents in production, by Jason Colapietro">
 <meta property="article:published_time" content="2026-07-27">
-<meta property="article:modified_time" content="2026-11-15">
+<meta property="article:modified_time" content="2026-12-04">
 <meta property="article:author" content="https://suedeai.ai/founder">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@AISUEDE">
 <meta name="twitter:creator" content="@johnnysuede">
-<meta name="twitter:title" content="Claude Code Field Notes: AI Coding Agents in Production">
+<meta name="twitter:title" content="Claude Code in Production: Field Notes on AI Coding Agents">
 <meta name="twitter:description" content="Six lessons from operating 20+ live software surfaces with Claude Code. Every figure came off a command that was run.">
 <meta name="twitter:image" content="https://claude.suedeai.ai/og/home.png">
 <meta name="twitter:image:alt" content="Claude Code Field Notes: six lessons on running AI coding agents in production, by Jason Colapietro">
@@ -127,8 +127,8 @@
       "@type": "WebPage",
       "@id": "https://claude.suedeai.ai/#webpage",
       "url": "https://claude.suedeai.ai/",
-      "name": "Claude Code Field Notes: AI Coding Agents in Production",
-      "description": "Six lessons from running 20+ live software surfaces with Claude Code and AI coding agents: verification, silent config failures, deploy safety and worktrees.",
+      "name": "Claude Code in Production: Field Notes on AI Coding Agents",
+      "description": "Claude Code in production: best practices for AI coding agents on live sites. Verification, CLAUDE.md and AGENTS.md, code review, hooks and token budgets.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://claude.suedeai.ai/#website"
@@ -146,12 +146,12 @@
         "@id": "https://suedeai.ai/#organization"
       },
       "datePublished": "2026-07-27",
-      "dateModified": "2026-11-15"
+      "dateModified": "2026-12-04"
     },
     {
       "@type": "Article",
       "@id": "https://claude.suedeai.ai/#article",
-      "headline": "Claude Code Field Notes: Running AI Coding Agents in Production",
+      "headline": "Claude Code in Production: Field Notes on Running AI Coding Agents",
       "description": "Six lessons from operating more than twenty live software surfaces with Claude Code and AI coding agents.",
       "author": {
         "@id": "https://suedeai.ai/founder#person"
@@ -173,6 +173,18 @@
         {
           "@type": "Thing",
           "name": "Software deployment verification"
+        },
+        {
+          "@type": "Thing",
+          "name": "CLAUDE.md"
+        },
+        {
+          "@type": "Thing",
+          "name": "AGENTS.md"
+        },
+        {
+          "@type": "Thing",
+          "name": "Claude Code best practices"
         }
       ],
       "hasPart": [
@@ -232,8 +244,65 @@
         "width": 1200,
         "height": 630
       },
-      "dateModified": "2026-11-15",
+      "dateModified": "2026-12-04",
       "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://claude.suedeai.ai/#faq",
+      "isPartOf": {
+        "@id": "https://claude.suedeai.ai/#website"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a passing build enough to ship code Claude Code wrote?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A build proves the code compiles and typechecks. Ship after you exercise the changed behavior on the live URL, in a clean browser context, once the deploy lands."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should a repository have both CLAUDE.md and AGENTS.md?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with one source of truth. Put the rules in AGENTS.md, which Codex and other agents read, and make CLAUDE.md the single line @AGENTS.md so Claude Code reads the same rules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you stop Claude Code reading secrets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add deny rules to the project settings, for example Read(./.env) and Read(./.env.*), and keep credentials in the environment or a secrets manager. The memory file names which MCP servers exist and never holds a token."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you control Claude Code costs on a fixed-fee project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Budget per task in turns with --max-turns, read cost from --output-format json, clear context between tasks, trim logs, and stop a loop after three identical failures."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you find out what a Claude Code hook receives?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Measure it. A hook that appends its stdin to a JSONL file shows the exact payload for the version you have installed, which is the source of truth when the documentation is silent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who writes Claude Code Field Notes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jason Colapietro, founder and CEO of Suede, who runs Suede's production estate with AI coding agents doing most of the typing. The notes are abridged from The Complete Claude Code Compendium."
+          }
+        }
+      ]
     }
   ]
 }
@@ -275,15 +344,24 @@
                  letter-spacing:.1em; text-transform:uppercase; color:var(--mut); }
   .built-by h3 { margin:1.2rem 0 .4rem; font:600 .72rem/1.4 ui-sans-serif,system-ui,sans-serif;
                  letter-spacing:.1em; text-transform:uppercase; color:var(--mut); }
+  .checklist li { margin:.35rem 0; }
+  .faq h3 { font-size:1.05rem; margin:1.4rem 0 .3rem; }
+  @media (min-width: 64rem) {
+    .wrap { max-width:56rem; }
+    .faq { columns:2; column-gap:2.5rem; }
+    .faq h2 { column-span:all; }
+    .faq h3 { break-after:avoid; margin-top:0; padding-top:1rem; }
+    .faq p { break-inside:avoid; }
+  }
   .link-row { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.35rem 1.2rem; }
 </style>
 </head>
 <body>
 <main class="wrap">
 
-<h1>Claude Code Field Notes: Running AI Coding Agents in Production</h1>
+<h1>Claude Code in Production: Field Notes on Running AI Coding Agents</h1>
 <p class="byline">Jason Colapietro · Founder and CEO, Suede</p>
-<p class="deck">Six lessons from operating more than twenty live software surfaces with Claude Code.
+<p class="deck">Six lessons and a production checklist from operating more than twenty live software surfaces with Claude Code.
 Most writing about AI coding agents covers the first hour. This covers month six, when agents run
 concurrently against real production and the failure modes stop being about prompting.</p>
 
@@ -370,6 +448,75 @@ each case the fix was to ask the thing itself instead of asking a record of it.<
 gap between reported and actual in their head. Six concurrent agents shipping against twenty surfaces
 cannot, so the verification has to be mechanical and it has to run against production.</p>
 
+<h2>Claude Code best practices for production: the checklist</h2>
+<p>The six lessons and five notes reduce to twelve checks. Each one came out of a real failure or a real cost on the Suede estate.</p>
+<ol class="checklist">
+<li><strong>Verify the live URL, not the build log.</strong> Click the changed control on the deployed domain in a clean browser context (<a href="/clean-build-is-not-proof/">lesson 1</a>).</li>
+<li><strong>Run gates on the committed state.</strong> A fresh clone of the branch, then typecheck, lint, test and build (<a href="/notes/reviewing-agent-written-code/">note 3</a>).</li>
+<li><strong>Assert configuration at startup.</strong> Treat an empty environment variable as an error and fail loudly (<a href="/empty-environment-variables/">lesson 2</a>).</li>
+<li><strong>Make money-path defaults fail closed.</strong> Absence means charge; absence means deny (<a href="/money-path-defaults-fail-closed/">lesson 3</a>).</li>
+<li><strong>Audit route-mapped directories against production.</strong> Every file there is a public URL until the live site answers 404 (<a href="/deploy-conventions-are-attack-surface/">lesson 4</a>).</li>
+<li><strong>Check the process table before deleting a worktree.</strong> <code>lsof -d cwd</code> shows what is running; a session registry shows what it was told (<a href="/registry-vs-process-table/">lesson 5</a>).</li>
+<li><strong>Use <code>git cherry</code> for squash-merged branches.</strong> Ancestry reports them unmerged after the content has landed.</li>
+<li><strong>Measure hook payloads.</strong> A three-line hook that writes its input to a file answers the question for the exact version you run (<a href="/when-documentation-is-silent-measure/">lesson 6</a>).</li>
+<li><strong>Keep one rules file.</strong> AGENTS.md holds the rules and CLAUDE.md imports it with <code>@AGENTS.md</code> (<a href="/notes/claude-md-agents-md-client-repo-playbook/">note 4</a>).</li>
+<li><strong>Back the prose with deny rules and guard tests.</strong> Project settings block <code>.env</code> reads and <code>git push</code>; a test fails the build when a rule is broken.</li>
+<li><strong>Cap each headless run.</strong> <code>claude -p ... --max-turns 12 --output-format json</code> reports turns and cost per task (<a href="/notes/coding-agent-token-budgets-fixed-fee-projects/">note 5</a>).</li>
+<li><strong>Stop after three identical failures.</strong> When a check fails three times with no new information, a person looks. The cause is usually outside the repository.</li>
+</ol>
+
+<h2>CLAUDE.md and AGENTS.md: one source of truth</h2>
+<p>Claude Code reads CLAUDE.md. Codex and other coding agents read AGENTS.md. Two hand-kept copies drift within weeks, so the rules live in AGENTS.md and CLAUDE.md is a single import line:</p>
+<pre><code># CLAUDE.md
+@AGENTS.md</code></pre>
+<p>Every client AGENTS.md at Suede gets the same six sections: what the repo is (with its revenue page), the gates that must pass before a commit, what to ask a human first, copy rules, MCP and data access, and git rules. The rules that must hold every time move into settings the agent cannot skip:</p>
+<pre><code>{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Bash(git push:*)"]
+  }
+}</code></pre>
+<p>Claude Code also reads a CLAUDE.md inside a subdirectory when it works there, so a <code>checkout/</code> or <code>legal/</code> folder carries stricter rules without growing the root file. The <a href="/notes/claude-md-agents-md-client-repo-playbook/">CLAUDE.md and AGENTS.md playbook</a> has the full template.</p>
+
+<h2>Reviewing AI-generated code before it ships</h2>
+<p>An agent writes a plausible diff in minutes. Suede's review has three layers and ends with a receipt:</p>
+<ol>
+<li><strong>Read the diff against its callers.</strong> Changed defaults, deleted checks, widened permissions and files in public route directories get a P0 to P3 severity with a file and line.</li>
+<li><strong>Run the gates on the committed state</strong>, including the repository's own guard tests. A guard is never weakened to get a green run.</li>
+<li><strong>Prove it on the live URL.</strong> Pages answer 200; anything that is not a real endpoint answers 404.</li>
+</ol>
+<p>The receipt records the reviewed commit SHA, each command with its exit code, each URL checked and what was left unchecked. <a href="/notes/reviewing-agent-written-code/">Read the review process in full</a>.</p>
+
+<h2>Claude Code cost control: budget tokens per task</h2>
+<p>Most agent spend goes to re-reading context, orienting in a repository with no memory file, retry loops and raw logs, not to writing code. Budget each task in turns, run <code>/clear</code> between unrelated tasks, <code>/compact</code> long ones, name the files in the prompt, and trim logs before the agent reads them:</p>
+<pre><code>npm run build 2&gt;&amp;1 | tail -n 40
+jq '{turns: .num_turns, cost: .total_cost_usd}' run.json</code></pre>
+<p>Match the model to the job with <code>/model</code>: a smaller model for renames and copy edits, the larger one for intermittent bugs and migrations. <a href="/notes/coding-agent-token-budgets-fixed-fee-projects/">Read the budgeting method</a>.</p>
+
+<h2>Claude Code skills, books and agent tools from Suede</h2>
+<ul>
+<li><a href="https://skills.suedeai.ai/">Suede Skills</a>: free, open-source SEO, GEO, code review, design and launch skills for Claude Code and Codex, installed as a plugin.</li>
+<li><a href="https://suedeai.ai/books">The Claude Code Bible and the AI Operator Series</a>: Jason Colapietro's books, with Volume 3 covering Claude Code and Codex from the first session to skills, hooks, MCP, plugins and teams.</li>
+<li><a href="https://suedeai.ai/agents">Suede Agent Studio</a>: a visual builder that wires specialized AI agents on a canvas and launches them as workflows or pay-per-call x402 endpoints. The <a href="https://suedeai.ai/agents/docs">Agent Studio help center</a> covers every step.</li>
+<li><a href="https://docs.suedeai.ai/">Suede x402 API docs</a>: pay-per-call AI music, video and image APIs for agents, paid in USDC on Base.</li>
+<li><a href="https://suedeai.ai/seo">Suede SEO</a>: the SEO and GEO practice that runs these checks on client sites.</li>
+</ul>
+
+<section class="faq" aria-labelledby="faq">
+<h2 id="faq">Claude Code in production: FAQ</h2>
+<h3>Is a passing build enough to ship code Claude Code wrote?</h3>
+<p>No. A build proves the code compiles and typechecks. Ship after you exercise the changed behavior on the live URL, in a clean browser context, once the deploy lands.</p>
+<h3>Should a repository have both CLAUDE.md and AGENTS.md?</h3>
+<p>Yes, with one source of truth. Put the rules in AGENTS.md, which Codex and other agents read, and make CLAUDE.md the single line <code>@AGENTS.md</code> so Claude Code reads the same rules.</p>
+<h3>How do you stop Claude Code reading secrets?</h3>
+<p>Add deny rules to the project settings, for example <code>Read(./.env)</code> and <code>Read(./.env.*)</code>, and keep credentials in the environment or a secrets manager. The memory file names which MCP servers exist and never holds a token.</p>
+<h3>How do you control Claude Code costs on a fixed-fee project?</h3>
+<p>Budget per task in turns with <code>--max-turns</code>, read cost from <code>--output-format json</code>, clear context between tasks, trim logs, and stop a loop after three identical failures.</p>
+<h3>How do you find out what a Claude Code hook receives?</h3>
+<p>Measure it. A hook that appends its stdin to a JSONL file shows the exact payload for the version you have installed, which is the source of truth when the documentation is silent.</p>
+<h3>Who writes Claude Code Field Notes?</h3>
+<p>Jason Colapietro, founder and CEO of Suede, who runs Suede's production estate with AI coding agents doing most of the typing. The notes are abridged from <em>The Complete Claude Code Compendium</em>.</p>
+</section>
+
 <section class="built-by" aria-labelledby="built-by">
 <h2 id="built-by">Built by Suede in West Palm Beach, Florida</h2>
 <p>Claude Code Field Notes is written by <a href="https://suedeai.ai/founder">Jason Colapietro, Founder and CEO of Suede</a>,
@@ -381,6 +528,9 @@ across Palm Beach County, from Jupiter to Boca Raton.</p>
 <li><a href="https://suedeai.agency/">Suede Agency</a></li>
 <li><a href="https://suedeai.ai/">Suede</a></li>
 <li><a href="https://suedeai.ai/founder">Founder page</a></li>
+<li><a href="https://suedeai.ai/agents">Suede Agent Studio</a></li>
+<li><a href="https://suedeai.ai/agents/docs">Agent Studio docs</a></li>
+<li><a href="https://suedeai.ai/books">AI Operator Series books</a></li>
 <li><a href="https://jasoncolapietro.com/">jasoncolapietro.com</a></li>
 <li><a href="https://jupitersocialfl.com/">Jupiter Social</a></li>
 </ul>
@@ -389,7 +539,7 @@ across Palm Beach County, from Jupiter to Boca Raton.</p>
 <li><a href="https://agentix.suedeai.ai/notes">Agentix agent grading notes</a></li>
 <li><a href="https://docs.suedeai.ai/notes">Suede developer docs notes</a></li>
 <li><a href="https://optimize.suedeai.ai/notes">Suede Scan AI readiness notes</a></li>
-<li><a href="https://suedeai.ai/seo">Suede Scan</a></li>
+<li><a href="https://suedeai.ai/seo">Suede SEO and GEO services</a></li>
 <li><a href="https://podcast.suedeai.ai/notes/">Suede podcast notes</a></li>
 </ul>
 </section>

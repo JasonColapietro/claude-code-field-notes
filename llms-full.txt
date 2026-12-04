@@ -1,6 +1,6 @@
 # Claude Code Field Notes: Running AI Coding Agents in Production
 
-> Six lessons from running 20+ live software surfaces with Claude Code and AI coding agents: verification, silent config failures, deploy safety and worktrees.
+> Claude Code in production: best practices for AI coding agents on live sites. Verification, CLAUDE.md and AGENTS.md, code review, hooks and token budgets.
 
 Source: https://claude.suedeai.ai/
 Author: Jason Colapietro (Johnny Suede), founder and CEO of Suede (https://suedeai.ai/founder)
@@ -488,6 +488,116 @@ Pick your last fixed-fee project and estimate what the agent work cost per task.
 Every lesson here is the same shape. A system reported success while doing something else: a green build, an empty variable, a billing toggle, a file tree, a session registry, a documentation page. In each case the fix was to ask the thing itself instead of asking a record of it.
 
 That gets more expensive to ignore as you add agents. One person reviewing one change can hold the gap between reported and actual in their head. Six concurrent agents shipping against twenty surfaces cannot, so the verification has to be mechanical and it has to run against production.
+
+### Claude Code best practices for production: the checklist
+
+The six lessons and five notes reduce to twelve checks. Each one came out of a real failure or a real cost on the Suede estate.
+
+- **Verify the live URL, not the build log.** Click the changed control on the deployed domain in a clean browser context ([lesson 1](https://claude.suedeai.ai/clean-build-is-not-proof/)).
+
+- **Run gates on the committed state.** A fresh clone of the branch, then typecheck, lint, test and build ([note 3](https://claude.suedeai.ai/notes/reviewing-agent-written-code/)).
+
+- **Assert configuration at startup.** Treat an empty environment variable as an error and fail loudly ([lesson 2](https://claude.suedeai.ai/empty-environment-variables/)).
+
+- **Make money-path defaults fail closed.** Absence means charge; absence means deny ([lesson 3](https://claude.suedeai.ai/money-path-defaults-fail-closed/)).
+
+- **Audit route-mapped directories against production.** Every file there is a public URL until the live site answers 404 ([lesson 4](https://claude.suedeai.ai/deploy-conventions-are-attack-surface/)).
+
+- **Check the process table before deleting a worktree.** lsof -d cwd shows what is running; a session registry shows what it was told ([lesson 5](https://claude.suedeai.ai/registry-vs-process-table/)).
+
+- **Use git cherry for squash-merged branches.** Ancestry reports them unmerged after the content has landed.
+
+- **Measure hook payloads.** A three-line hook that writes its input to a file answers the question for the exact version you run ([lesson 6](https://claude.suedeai.ai/when-documentation-is-silent-measure/)).
+
+- **Keep one rules file.** AGENTS.md holds the rules and CLAUDE.md imports it with @AGENTS.md ([note 4](https://claude.suedeai.ai/notes/claude-md-agents-md-client-repo-playbook/)).
+
+- **Back the prose with deny rules and guard tests.** Project settings block .env reads and git push; a test fails the build when a rule is broken.
+
+- **Cap each headless run.** claude -p ... --max-turns 12 --output-format json reports turns and cost per task ([note 5](https://claude.suedeai.ai/notes/coding-agent-token-budgets-fixed-fee-projects/)).
+
+- **Stop after three identical failures.** When a check fails three times with no new information, a person looks. The cause is usually outside the repository.
+
+### CLAUDE.md and AGENTS.md: one source of truth
+
+Claude Code reads CLAUDE.md. Codex and other coding agents read AGENTS.md. Two hand-kept copies drift within weeks, so the rules live in AGENTS.md and CLAUDE.md is a single import line:
+
+```
+# CLAUDE.md
+@AGENTS.md
+```
+
+Every client AGENTS.md at Suede gets the same six sections: what the repo is (with its revenue page), the gates that must pass before a commit, what to ask a human first, copy rules, MCP and data access, and git rules. The rules that must hold every time move into settings the agent cannot skip:
+
+```
+{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Bash(git push:*)"]
+  }
+}
+```
+
+Claude Code also reads a CLAUDE.md inside a subdirectory when it works there, so a checkout/ or legal/ folder carries stricter rules without growing the root file. The [CLAUDE.md and AGENTS.md playbook](https://claude.suedeai.ai/notes/claude-md-agents-md-client-repo-playbook/) has the full template.
+
+### Reviewing AI-generated code before it ships
+
+An agent writes a plausible diff in minutes. Suede's review has three layers and ends with a receipt:
+
+- **Read the diff against its callers.** Changed defaults, deleted checks, widened permissions and files in public route directories get a P0 to P3 severity with a file and line.
+
+- **Run the gates on the committed state**, including the repository's own guard tests. A guard is never weakened to get a green run.
+
+- **Prove it on the live URL.** Pages answer 200; anything that is not a real endpoint answers 404.
+
+The receipt records the reviewed commit SHA, each command with its exit code, each URL checked and what was left unchecked. [Read the review process in full](https://claude.suedeai.ai/notes/reviewing-agent-written-code/).
+
+### Claude Code cost control: budget tokens per task
+
+Most agent spend goes to re-reading context, orienting in a repository with no memory file, retry loops and raw logs, not to writing code. Budget each task in turns, run /clear between unrelated tasks, /compact long ones, name the files in the prompt, and trim logs before the agent reads them:
+
+```
+npm run build 2>&1 | tail -n 40
+jq '{turns: .num_turns, cost: .total_cost_usd}' run.json
+```
+
+Match the model to the job with /model: a smaller model for renames and copy edits, the larger one for intermittent bugs and migrations. [Read the budgeting method](https://claude.suedeai.ai/notes/coding-agent-token-budgets-fixed-fee-projects/).
+
+### Claude Code skills, books and agent tools from Suede
+
+- [Suede Skills](https://skills.suedeai.ai/): free, open-source SEO, GEO, code review, design and launch skills for Claude Code and Codex, installed as a plugin.
+
+- [The Claude Code Bible and the AI Operator Series](https://suedeai.ai/books): Jason Colapietro's books, with Volume 3 covering Claude Code and Codex from the first session to skills, hooks, MCP, plugins and teams.
+
+- [Suede Agent Studio](https://suedeai.ai/agents): a visual builder that wires specialized AI agents on a canvas and launches them as workflows or pay-per-call x402 endpoints. The [Agent Studio help center](https://suedeai.ai/agents/docs) covers every step.
+
+- [Suede x402 API docs](https://docs.suedeai.ai/): pay-per-call AI music, video and image APIs for agents, paid in USDC on Base.
+
+- [Suede SEO](https://suedeai.ai/seo): the SEO and GEO practice that runs these checks on client sites.
+
+### Claude Code in production: FAQ
+
+Is a passing build enough to ship code Claude Code wrote?
+
+No. A build proves the code compiles and typechecks. Ship after you exercise the changed behavior on the live URL, in a clean browser context, once the deploy lands.
+
+Should a repository have both CLAUDE.md and AGENTS.md?
+
+Yes, with one source of truth. Put the rules in AGENTS.md, which Codex and other agents read, and make CLAUDE.md the single line @AGENTS.md so Claude Code reads the same rules.
+
+How do you stop Claude Code reading secrets?
+
+Add deny rules to the project settings, for example Read(./.env) and Read(./.env.*), and keep credentials in the environment or a secrets manager. The memory file names which MCP servers exist and never holds a token.
+
+How do you control Claude Code costs on a fixed-fee project?
+
+Budget per task in turns with --max-turns, read cost from --output-format json, clear context between tasks, trim logs, and stop a loop after three identical failures.
+
+How do you find out what a Claude Code hook receives?
+
+Measure it. A hook that appends its stdin to a JSONL file shows the exact payload for the version you have installed, which is the source of truth when the documentation is silent.
+
+Who writes Claude Code Field Notes?
+
+Jason Colapietro, founder and CEO of Suede, who runs Suede's production estate with AI coding agents doing most of the typing. The notes are abridged from The Complete Claude Code Compendium.
 
 ## About the author
 

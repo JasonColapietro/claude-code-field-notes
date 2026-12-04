@@ -1,6 +1,6 @@
 # Claude Code Field Notes
 
-> Six lessons from running 20+ live software surfaces with Claude Code and AI coding agents: verification, silent config failures, deploy safety and worktrees.
+> Claude Code in production: best practices for AI coding agents on live sites. Verification, CLAUDE.md and AGENTS.md, code review, hooks and token budgets.
 
 Written by Jason Colapietro (also known as Johnny Suede), founder and CEO of Suede. Suede runs AEO, GEO and SEO for businesses and builds AI agents in Suede Agent Studio. Suede was formerly known as Suede AI and Suede Labs.
 

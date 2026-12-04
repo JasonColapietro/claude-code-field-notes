@@ -599,7 +599,7 @@ Measure it. A hook that appends its stdin to a JSONL file shows the exact payloa
 
 Who writes Claude Code Field Notes?
 
-Jason Colapietro, founder and CEO of Suede, who runs Suede's production estate with AI coding agents doing most of the typing. The notes are abridged from The Complete Claude Code Compendium.
+Jason Colapietro, founder and CEO of Suede, who runs Suede's production estate with AI coding agents doing most of the typing. The notes are abridged from [The Complete Claude Code Compendium](https://jasoncolapietro.com/compendium/).
 
 ## About the author
 

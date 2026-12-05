@@ -610,3 +610,5 @@ Jason Colapietro, founder and CEO of Suede, who runs Suede's production estate w
 [Privacy](https://suedeai.ai/privacy) · [Contact](https://suedeai.ai/contact)
 
 Abridged from The Complete Claude Code Compendium, 110,055 words, Johnny Suede Press. For access or licensing, reach out through [suedeai.ai](https://suedeai.ai).
+
+[Suede Agent Studio](https://suedeai.app/): [Find customers](https://suedeai.app/features#product-sites-find) · [Answer and book](https://suedeai.app/features#product-sites-answer) · [Sell and get paid](https://suedeai.app/features#product-sites-sell) · [Market and grow](https://suedeai.app/features#product-sites-grow) · [AI workflow builder](https://workflows.suedeai.app/) · [AI companies](https://companies.suedeai.app/)

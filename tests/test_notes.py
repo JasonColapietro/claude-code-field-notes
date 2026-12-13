@@ -24,7 +24,8 @@ CLUTCH = (
     '<a href="https://clutch.co/us/consulting/ai">Top 50 AI Consultants nationwide</a> (November 2026).'
 )
 SATELLITE_ARTICLE = re.compile(
-    r'href="(https://(?:agentix|docs|optimize|signal|dna|podcast|fretpulse)\.suedeai\.ai/(?:notes|articles)/[a-z0-9-]+'
+    r'href="(https://(?:agentix|docs|signal|dna|podcast|fretpulse)\.suedeai\.ai/(?:notes|articles)/[a-z0-9-]+'
+    r'|https://suedeai\.agency/field-notes/five-website-fixes-west-palm-beach-jupiter'
     r'|https://(?:guitar\.services|guitarchords\.info|guitarhub\.org)/notes/[a-z0-9-]+)/?"'
 )
 PERSON = "https://suedeai.ai/founder#person"

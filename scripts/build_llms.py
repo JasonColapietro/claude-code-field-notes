@@ -163,7 +163,7 @@ def build():
         "",
         "- [Jason Colapietro, founder page](https://suedeai.ai/founder)",
         "- [Suede](https://suedeai.ai/): company home",
-        "- [Suede SEO](https://suedeai.ai/seo): SEO, GEO, AEO and AI search visibility",
+        "- [Suede SEO](https://suedeai.agency/): SEO, GEO, AEO and AI search visibility",
         "- [Suede Agent Studio](https://suedeai.app/): build AI agents and workflow automation",
         "- [Suede Skills Directory](https://suedeai.directory/): graded Claude Code and agent skills for Claude, Codex and Cursor",
         "- [Open-source Claude Code skill pack](https://github.com/JasonColapietro/suede-creator-skills)",
@@ -179,7 +179,7 @@ def build():
         "- [Jupiter Social](https://jupitersocialfl.com/): Jupiter, Florida local magazine published with Suede",
         "- [Agentix notes](https://agentix.suedeai.ai/notes): agent grading",
         "- [Suede developer docs notes](https://docs.suedeai.ai/notes): MCP and developer documentation",
-        "- [Suede Scan notes](https://optimize.suedeai.ai/notes): AI readiness",
+        "- [Suede SEO field notes](https://suedeai.agency/field-notes) on AI search and website fixes",
         "",
     ]
 

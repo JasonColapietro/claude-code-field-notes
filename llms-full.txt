@@ -305,7 +305,7 @@ Jason is direct about the limits. It does not catch everything. Live checks samp
 
 ### Next step
 
-If agents write code for your website, ask your developer for one receipt from last week. If they cannot produce one, the [Suede assessment](https://suedeai.agency/assessment) is a good place to start. It applies this review to your live site and hands back findings you can verify yourself. For the person behind the process, see Jason Colapietro's [founder page](https://suedeai.ai/founder), and for an AI readiness check of your pages, the [Suede Scan notes](https://optimize.suedeai.ai/notes).
+If agents write code for your website, ask your developer for one receipt from last week. For examples of how to check a live page, read the [Suede SEO field notes](https://suedeai.agency/field-notes). To see how your business appears in AI search, request a [free visibility assessment](https://suedeai.agency/assessment). For the person behind the process, see Jason Colapietro's [founder page](https://suedeai.ai/founder).
 
 ## Note: Setting up CLAUDE.md and AGENTS.md for a client repo: an agency playbook
 
@@ -469,7 +469,7 @@ The single most expensive pattern is an agent looping on a problem it cannot see
 
 Suede treats agent spend as an internal line in every fixed-fee estimate, next to hosting and review time. Then log actuals per task in a plain file: task, model, turns, cost, outcome. After a handful of projects the log tells you which task types run over, and the next quote gets more accurate. A scope change reopens the estimate for the tasks it touches, not just the hours.
 
-Small, well-defined fixes are where tight budgets work best. The Suede Scan note on [five website fixes for West Palm Beach and Jupiter businesses](https://optimize.suedeai.ai/notes/five-website-fixes-west-palm-beach-jupiter) lists the kind of change that fits in a dozen turns with room to spare.
+Small, well-defined fixes are where tight budgets work best. The Suede SEO field note on [five website fixes for West Palm Beach and Jupiter businesses](https://suedeai.agency/field-notes/five-website-fixes-west-palm-beach-jupiter) lists the kind of change that fits in a dozen turns with room to spare.
 
 ### What the budget does not cover
 
@@ -573,7 +573,7 @@ Match the model to the job with /model: a smaller model for renames and copy edi
 
 - [Suede x402 API docs](https://docs.suedeai.ai/): pay-per-call AI music, video and image APIs for agents, paid in USDC on Base.
 
-- [Suede SEO](https://suedeai.ai/seo): the SEO and GEO practice that runs these checks on client sites.
+- [Suede SEO](https://suedeai.agency/): the SEO and GEO practice that runs these checks on client sites.
 
 ### Claude Code in production: FAQ
 

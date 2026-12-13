@@ -42,6 +42,58 @@ def nodes_of_type(graph, kind):
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_marketing_links_match_their_destinations(self):
+        for page in [ROOT / "index.html", *(ROOT / "notes").rglob("index.html")]:
+            with self.subTest(page=page.relative_to(ROOT)):
+                body = page.read_text()
+                links = re.findall(r'<a href="([^"]+)">([^<]+)</a>', body)
+                self.assertIn(("https://podcast.suedeai.ai/notes", "Suede podcast notes"), links)
+                self.assertIn(("https://suedeai.agency/field-notes", "Suede SEO field notes"), links)
+                if page == ROOT / "index.html":
+                    self.assertIn(("https://suedeai.agency/", "Suede SEO"), links)
+                else:
+                    self.assertIn(("https://suedeai.agency/audit", "Free GEO audit"), links)
+                urls = re.findall(r'href="([^"]+)"', body)
+                self.assertNotIn("https://suedeai.ai/seo", urls)
+                self.assertNotIn("https://podcast.suedeai.ai/notes/", urls)
+                self.assertFalse(any(url.startswith("https://optimize.suedeai.ai/") for url in urls))
+
+    def test_related_resources_link_to_current_skills_and_services(self):
+        code = "https://skills.suedeai.ai/skills/suede-code.html"
+        workflow = "https://suedeai.agency/workspace/workflows"
+        destinations = {
+            "clean-build-is-not-proof": [code, "https://suedeai.agency/services/technical-seo"],
+            "deploy-conventions-are-attack-surface": ["https://suedeai.agency/services/crawler-analytics"],
+            "money-path-defaults-fail-closed": [code, workflow],
+            "registry-vs-process-table": [workflow],
+            "when-documentation-is-silent-measure": ["https://skills.suedeai.ai/skills/"],
+        }
+        for slug, urls in destinations.items():
+            with self.subTest(slug=slug):
+                page = (ROOT / slug / "index.html").read_text()
+                related = re.search(r'<section class="related".*?</section>', page, re.S).group()
+                hrefs = re.findall(r'href="([^"]+)"', related)
+                for url in urls:
+                    self.assertIn(url, hrefs)
+                if code in urls:
+                    self.assertIn(f'href="{code}">Suede Code</a>', related)
+                if workflow in urls:
+                    description = next(line for line in related.splitlines() if workflow in line)
+                    self.assertIn("trigger", description.lower())
+                    self.assertIn("review", description.lower())
+
+    def test_machine_guides_keep_the_evidence_links_and_drop_old_marketing_urls(self):
+        short = (ROOT / "llms.txt").read_text()
+        full = (ROOT / "llms-full.txt").read_text()
+        for guide in (short, full):
+            self.assertIn("[Suede SEO](https://suedeai.agency/)", guide)
+            self.assertIn("[Suede SEO field notes](https://suedeai.agency/field-notes)", guide)
+            self.assertNotIn("https://optimize.suedeai.ai/", guide)
+            self.assertNotIn("https://suedeai.ai/seo)", guide)
+        self.assertIn("https://suedeai.agency/field-notes/five-website-fixes-west-palm-beach-jupiter", full)
+        for fragment in ("claude-for-startups", "training-credentials"):
+            self.assertIn(f"https://suedeai.ai/seo/evidence#{fragment}", full)
+
     def test_source_discovery(self):
         robots = (ROOT / "robots.txt").read_text()
         self.assertEqual(robots, "User-agent: *\nAllow: /\n\nSitemap: " + CANONICAL + "sitemap.xml\n")

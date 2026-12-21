@@ -191,11 +191,11 @@ if __name__ == "__main__":
 
 class BrandNameTests(unittest.TestCase):
     """The company is "Suede" (owner direction, 2026-11-21). "Suede AI" and "Suede Labs"
-    appear only as schema alternateName entries and one "formerly" alias line per file."""
+    appear only as schema alternateName entries and one "also known as" line per file."""
 
     OLD_NAME = re.compile(r"(?i:\bsuede[ \t]+(?:ai|labs)\b)|\bSuede(?:AI|Labs)\b(?![.\-/@])")
     ALIAS_LIST = re.compile(r'"alternateName": \[[^\]]*\]', re.S)
-    ALIAS_LINE = re.compile(r"formerly (known as )?Suede (AI|Labs)")
+    ALIAS_LINE = re.compile(r"also known as Suede AI\b")
 
     def test_public_copy_says_suede(self):
         files = list(ROOT.glob("*/index.html")) + list(ROOT.glob("notes/*/index.html"))

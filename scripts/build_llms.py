@@ -139,7 +139,7 @@ def build():
         "",
         "Written by Jason Colapietro (also known as Johnny Suede), founder and CEO of Suede. "
         "Suede runs AEO, GEO and SEO for businesses and builds AI agents in Suede Agent Studio. "
-        "Suede was formerly known as Suede AI and Suede Labs.",
+        "Suede is also known as Suede AI and Suede Labs.",
         "",
         "## Lessons",
         "",

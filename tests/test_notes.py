@@ -192,7 +192,10 @@ if __name__ == "__main__":
 class BrandNameTests(unittest.TestCase):
     """The company is "Suede" (owner direction, 2026-11-21). "Suede AI" and "Suede Labs"
     appear only as schema alternateName entries and one "also known as" line per file.
-    Both are current names, never "formerly" (owner naming rules, 2026-12-21)."""
+    Both are current names, never "formerly" (owner naming rules, 2026-12-21).
+    Owner naming rule 2 (2026-12-21) puts Suede AI in the first company FAQ and the
+    footer, after Suede, in one of two exact forms: "Suede (Suede AI)" (label form)
+    and "Suede (also known as Suede AI)" (sentence form)."""
 
     OLD_NAME = re.compile(r"(?i:\bsuede[ \t]+(?:ai|labs)\b)|\bSuede(?:AI|Labs)\b(?![.\-/@])")
     ALIAS_LIST = re.compile(r'"alternateName": \[[^\]]*\]', re.S)
@@ -200,6 +203,16 @@ class BrandNameTests(unittest.TestCase):
     NAME_LINE = "Suede is also known as Suede AI and Suede Labs."
     FORMER = re.compile(r"\b(?:formerly|former names?|previously)\b", re.I)
     NAME_NEAR = re.compile(r"\bSuede[ \t\n]+(?:AI|Labs)\b", re.I)
+    NAME_FORMS = ("Suede (Suede AI)", "Suede (also known as Suede AI)")
+    FOOTER_CREDIT = 'is the Founder and CEO of <a href="https://suedeai.ai">Suede (Suede AI)</a>,'
+    FAQ_ANSWER = "Jason Colapietro, founder and CEO of Suede (Suede AI), who runs Suede's production estate"
+
+    @classmethod
+    def other_names(cls, line):
+        """OLD_NAME hits left once the two rule 2 forms are masked."""
+        for form in cls.NAME_FORMS:
+            line = line.replace(form, " " * len(form))
+        return cls.OLD_NAME.findall(line)
 
     @staticmethod
     def public_files():
@@ -247,7 +260,36 @@ class BrandNameTests(unittest.TestCase):
                 if self.ALIAS_LINE.search(line):
                     continue
                 with self.subTest(path=str(path.relative_to(ROOT)), line=n):
-                    self.assertIsNone(self.OLD_NAME.search(line), line[:120])
+                    self.assertEqual(self.other_names(line), [], line[:120])
+
+    def test_only_the_two_rule_2_forms_pass(self):
+        for ok in ("Built by Suede (Suede AI) in West Palm Beach.",
+                   "Suede (also known as Suede AI), founded in 2024, builds agents."):
+            with self.subTest(ok=ok):
+                self.assertEqual(self.other_names(ok), [])
+        for wrong in ("Suede AI (Suede)", "Suede / Suede AI", "Suede, aka Suede AI", "SuedeAI",
+                      "Built by Suede AI", "Suede (Suede AI SEO)", "Suede (Suede Labs)"):
+            with self.subTest(wrong=wrong):
+                self.assertNotEqual(self.other_names(wrong), [])
+        # The sentence form is not the name line and does not count as one.
+        self.assertEqual("Suede (also known as Suede AI) builds agents.".count(self.NAME_LINE), 0)
+
+    def test_every_footer_credits_suede_ai_in_the_label_form(self):
+        pages = list(ROOT.glob("*/index.html")) + list(ROOT.glob("notes/*/index.html")) + [ROOT / "index.html"]
+        self.assertGreaterEqual(len(pages), 13)
+        for path in pages:
+            footer = re.search(r"<footer>.*?</footer>", path.read_text(encoding="utf-8"), re.S).group(0)
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                self.assertEqual(footer.count(self.FOOTER_CREDIT), 1)
+                self.assertNotIn('of <a href="https://suedeai.ai">Suede</a>', footer)
+
+    def test_first_company_faq_names_suede_ai_in_the_label_form(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        faq = node(json_ld(home), "FAQPage")
+        answers = [q["acceptedAnswer"]["text"] for q in faq["mainEntity"]]
+        first = next(a for a in answers if re.search(r"\bSuede\b", a))
+        self.assertTrue(first.startswith(self.FAQ_ANSWER), first)
+        self.assertIn(self.FAQ_ANSWER, htmllib.unescape(re.sub(r"<[^>]+>", "", home)))
 
 
 class SiteWideBannedFactsTests(unittest.TestCase):

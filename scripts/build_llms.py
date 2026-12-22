@@ -192,6 +192,8 @@ def build():
         "Author: Jason Colapietro (Johnny Suede), founder and CEO of Suede (https://suedeai.ai/founder)",
         "Published: 2026-07-27",
         "",
+        "Suede is also known as Suede AI and Suede Labs.",
+        "",
         "Abridged from The Complete Claude Code Compendium. Each lesson below is the full text of its page.",
         "",
     ]

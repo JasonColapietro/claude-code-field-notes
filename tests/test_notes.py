@@ -191,16 +191,57 @@ if __name__ == "__main__":
 
 class BrandNameTests(unittest.TestCase):
     """The company is "Suede" (owner direction, 2026-11-21). "Suede AI" and "Suede Labs"
-    appear only as schema alternateName entries and one "also known as" line per file."""
+    appear only as schema alternateName entries and one "also known as" line per file.
+    Both are current names, never "formerly" (owner naming rules, 2026-12-21)."""
 
     OLD_NAME = re.compile(r"(?i:\bsuede[ \t]+(?:ai|labs)\b)|\bSuede(?:AI|Labs)\b(?![.\-/@])")
     ALIAS_LIST = re.compile(r'"alternateName": \[[^\]]*\]', re.S)
     ALIAS_LINE = re.compile(r"also known as Suede AI\b")
+    NAME_LINE = "Suede is also known as Suede AI and Suede Labs."
+    FORMER = re.compile(r"\b(?:formerly|former names?|previously)\b", re.I)
+    NAME_NEAR = re.compile(r"\bSuede[ \t\n]+(?:AI|Labs)\b", re.I)
+
+    @staticmethod
+    def public_files():
+        files = list(ROOT.glob("*/index.html")) + list(ROOT.glob("notes/*/index.html"))
+        return files + [ROOT / "index.html", ROOT / "llms.txt", ROOT / "llms-full.txt", ROOT / "README.md"]
+
+    def test_company_alternate_names_are_suede_ai_and_suede_labs(self):
+        listed = []
+        for path in self.public_files():
+            if path.suffix != ".html":
+                continue
+            graph = json_ld(path.read_text(encoding="utf-8"))
+            for n in graph.get("@graph", [graph]):
+                if n.get("@id") != ORGANIZATION or "name" not in n:
+                    continue
+                rel = str(path.relative_to(ROOT))
+                with self.subTest(path=rel):
+                    self.assertEqual(n["name"], "Suede")
+                    if "alternateName" in n:
+                        listed.append(rel)
+                        self.assertEqual(n["alternateName"], ["Suede AI", "Suede Labs"])
+        self.assertIn("index.html", listed)
+
+    def test_discovery_files_carry_the_name_line_once(self):
+        for name in ("llms.txt", "llms-full.txt"):
+            with self.subTest(file=name):
+                self.assertEqual((ROOT / name).read_text(encoding="utf-8").count(self.NAME_LINE), 1)
+
+    def test_no_former_name_wording_and_no_suede_ai_seo(self):
+        # Match the keyword, then inspect a ~160-character window around it.
+        for path in self.public_files():
+            text = path.read_text(encoding="utf-8")
+            rel = str(path.relative_to(ROOT))
+            for m in self.FORMER.finditer(text):
+                window = text[max(0, m.start() - 80):m.end() + 80]
+                with self.subTest(path=rel, at=m.start()):
+                    self.assertIsNone(self.NAME_NEAR.search(window), window)
+            with self.subTest(path=rel, check="Suede AI SEO"):
+                self.assertIsNone(re.search(r"\bSuede[ \t]+AI[ \t]+SEO\b", text, re.I))
 
     def test_public_copy_says_suede(self):
-        files = list(ROOT.glob("*/index.html")) + list(ROOT.glob("notes/*/index.html"))
-        files += [ROOT / "index.html", ROOT / "llms.txt", ROOT / "llms-full.txt", ROOT / "README.md"]
-        for path in files:
+        for path in self.public_files():
             text = self.ALIAS_LIST.sub("", path.read_text(encoding="utf-8"))
             for n, line in enumerate(text.splitlines(), start=1):
                 if self.ALIAS_LINE.search(line):

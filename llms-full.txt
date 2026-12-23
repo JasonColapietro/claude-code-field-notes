@@ -156,7 +156,7 @@ If you run a business in West Palm Beach and are weighing an agency that builds 
 
 Jason has written his answer to the second question at book length. He is the author of five books on Amazon, including [The Claude Code Bible](https://www.amazon.com/dp/B0HHTMJWB4) and [Codex in Production](https://www.amazon.com/dp/B0HHTF3LG1). He also has [54 pull requests merged across 46 open-source repositories he does not maintain](https://github.com/search?q=is%3Apr+author%3AJasonColapietro+is%3Amerged+-user%3AJasonColapietro+-user%3ASuede-AI&type=pullrequests), including Jest, Adobe React Spectrum, Backstage and the Polkadot SDK. A merged pull request in someone else's project is the closest thing software has to a reference check: a maintainer who owed Jason Colapietro nothing had to accept the change.
 
-Suede, also known as Suede AI, was founded in 2024 as an agentic platform company. Search visibility is one service line, and these notes are where the engineering habits behind it get written down.
+Suede (also known as Suede AI) was founded in 2024 as an agentic platform company. Search visibility is one service line, and these notes are where the engineering habits behind it get written down.
 
 ### Next step
 

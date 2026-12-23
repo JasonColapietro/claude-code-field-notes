@@ -199,7 +199,6 @@ class BrandNameTests(unittest.TestCase):
 
     OLD_NAME = re.compile(r"(?i:\bsuede[ \t]+(?:ai|labs)\b)|\bSuede(?:AI|Labs)\b(?![.\-/@])")
     ALIAS_LIST = re.compile(r'"alternateName": \[[^\]]*\]', re.S)
-    ALIAS_LINE = re.compile(r"also known as Suede AI\b")
     NAME_LINE = "Suede is also known as Suede AI and Suede Labs."
     FORMER = re.compile(r"\b(?:formerly|former names?|previously)\b", re.I)
     NAME_NEAR = re.compile(r"\bSuede[ \t\n]+(?:AI|Labs)\b", re.I)
@@ -257,8 +256,9 @@ class BrandNameTests(unittest.TestCase):
         for path in self.public_files():
             text = self.ALIAS_LIST.sub("", path.read_text(encoding="utf-8"))
             for n, line in enumerate(text.splitlines(), start=1):
-                if self.ALIAS_LINE.search(line):
-                    continue
+                # Only the exact name line is exempt; "Suede, also known as
+                # Suede AI," is not one of the two forms.
+                line = line.replace(self.NAME_LINE, "")
                 with self.subTest(path=str(path.relative_to(ROOT)), line=n):
                     self.assertEqual(self.other_names(line), [], line[:120])
 
@@ -268,7 +268,8 @@ class BrandNameTests(unittest.TestCase):
             with self.subTest(ok=ok):
                 self.assertEqual(self.other_names(ok), [])
         for wrong in ("Suede AI (Suede)", "Suede / Suede AI", "Suede, aka Suede AI", "SuedeAI",
-                      "Built by Suede AI", "Suede (Suede AI SEO)", "Suede (Suede Labs)"):
+                      "Built by Suede AI", "Suede (Suede AI SEO)", "Suede (Suede Labs)",
+                      "Suede, also known as Suede AI, was founded in 2024."):
             with self.subTest(wrong=wrong):
                 self.assertNotEqual(self.other_names(wrong), [])
         # The sentence form is not the name line and does not count as one.
